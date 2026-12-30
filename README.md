@@ -50,13 +50,13 @@ voz-do-cliente-triage/
 │   └── 03_distribuicao_score_p95.png
 ├── data/
 │   ├── output/
-│   │   ├── casos_criticos.csv           # Fila completa dos 5% mais críticos (opcional no Git)
+│   │   ├── casos_criticos.csv           # Fila completa dos 5% mais críticos (ignorado pelo Git)
 │   │   ├── relatorio_economia_ia.json   # Métricas de redução de tokens e custo estimado
 │   │   └── triagem_ia_resultado.json    # Resumos e respostas estruturadas da amostra
 │   ├── processed/                       # Arquivos .parquet intermediários (ignorado pelo Git)
 │   └── raw/                             # JSON bruto (ignorado pelo Git)
 ├── notebooks/
-│   └── 01_exploracao_rapida.ipynb       # Análise exploratória inicial da base
+│   └── 01_exploracao_rapida.ipynb       # Auditoria, validação do score, análises extras e benchmark
 ├── src/
 │   ├── __init__.py
 │   ├── ai_triage.py                     # Cálculo de economia e integração com a API Gemini
@@ -151,6 +151,21 @@ Os 3 casos de maior score validados com a API real (saída completa em `data/out
 
 ---
 
+## Análise Exploratória e Validação (Notebook)
+
+O notebook [notebooks/01_exploracao_rapida.ipynb](notebooks/01_exploracao_rapida.ipynb) funciona como o caderno de laboratório do projeto — já salvo com tabelas e gráficos renderizados para leitura direta no GitHub. Ele documenta as decisões técnicas que deram origem ao pipeline em `src/` e aprofunda análises que não entram nos gráficos principais:
+
+* **Recorte e normalização:** justificativa para a remoção da Serasa Experian (9.573 registros) e recuperação dos 2.329 casos do Banco Pan com regex, `.strip()` e `.casefold()`.
+* **Auditoria de qualidade:** verificação de tipos preservados pelo Parquet, 0 duplicados, equilíbrio entre casos resolvidos (7.565) e não resolvidos (7.332) e motivo da imputação das 12 notas nulas pela mediana (`3,0`).
+* **Anatomia da distribuição bimodal:** histograma separado por status de resolução, comprovando visualmente que `Resolvido` e `Não Resolvido` formam os dois picos do score e que a fila acima do corte P95 (`68,75`) se concentra nos casos não resolvidos.
+* **Tamanho do relato vs. tokens:** comparação de média, mediana e P90 de caracteres entre os 95% filtrados e os 5% mais críticos, explicando por que reduzir 95% das linhas gera 90,24% de economia em tokens.
+* **Análises complementares:** cruzamento dos 10 estados (UF) com maior volume frente ao score médio e frequência dos termos críticos nos 745 casos enviados à IA.
+* **Micro-benchmark de performance:** comparação de tempo (`time.perf_counter`) entre o cálculo vetorizado com `np.dot` e a iteração linha a linha com `.iterrows()` na mesma dimensão da base (`14.897 × 4`), validando a equivalência numérica com `np.allclose`.
+
+*(Para reexecutar o notebook localmente, abra-o no VS Code com o kernel Python 3.11 após rodar o pipeline pelo menos uma vez para gerar os arquivos `.parquet` em `data/processed/`.)*
+
+---
+
 ## Como Executar
 
 ### 1. Pré-requisitos e instalação
@@ -196,7 +211,6 @@ python -m src.charts
 * Definir critérios explícitos de prioridade (`Imediata` vs. `Alta`) no prompt ou diretamente a partir de faixas do score.
 * Usar saída estruturada nativa (*Structured Outputs*) da API do Gemini para eliminar o pós-processamento de Markdown.
 * Adicionar testes unitários (`pytest`) para o motor de normalização e cálculo do score.
-* Incluir um benchmark comparando o cálculo vetorizado em NumPy contra iteração tradicional em Python (`iterrows` / `.apply`).
 
 ---
 
