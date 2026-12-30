@@ -1,0 +1,26 @@
+[
+  {
+    "id": 4803,
+    "empresa": "Caixa Econômica Federal",
+    "score_criticidade": 92.95,
+    "resumo_executivo": "Cliente vítima de golpe via PIX (R$ 1.450,00) relata falha no prazo de retorno do Mecanismo Especial de Devolução (MED) acionado junto à Caixa Econômica Federal, cujo prazo de 11 dias esgotou-se em 26/03/2024 sem respostas, motivando registro prévio de B.O. e reclamação na ouvidoria.",
+    "prioridade_acao": "Imediata",
+    "sugestao_resposta": "Prezado(a) cliente, lamentamos profundamente o ocorrido e compreendemos a sua angústia diante desta situação. Informamos que a sua solicitação via Mecanismo Especial de Devolução (MED) está sob análise prioritária e entraremos em contato com o desfecho em breve. Agradecemos a sua paciência e reafirmamos nosso compromisso com a segurança das suas operações."
+  },
+  {
+    "id": 194080,
+    "empresa": "Banco do Brasil",
+    "score_criticidade": 90.88,
+    "resumo_executivo": "Cliente alega desconto indevido de R$ 946,53 em sua conta salário em 30/11/2024, apesar de ter solicitado previamente o cancelamento de autorizações de débito com base na Resolução 4790 do BACEN e no Tema 1085 do STJ. O cliente já acionou BACEN e PROCON, ameaça medidas judiciais e exige o estorno imediato dos valores.",
+    "prioridade_acao": "Imediata",
+    "sugestao_resposta": "Lamentamos o transtorno relatado e informamos que nossa equipe especializada já está analisando o caso com prioridade máxima junto aos setores responsáveis. Verificaremos a aplicação das normativas vigentes citadas e entraremos em contato o mais breve possível para a solução adequada. O Banco do Brasil reafirma seu compromisso com a transparência e a satisfação de seus clientes."
+  },
+  {
+    "id": 203569,
+    "empresa": "Banco do Brasil",
+    "score_criticidade": 89.63,
+    "resumo_executivo": "Cliente contesta a negativa de reembolso de R$ 1.000,00 referentes a um Pix realizado sob fraude em 15.11.2024. Alega demora no retorno da solicitação administrativa e invoca a responsabilidade objetiva da instituição financeira com base na Súmula 479 do STJ e regulamentação do Bacen.",
+    "prioridade_acao": "Alta",
+    "sugestao_resposta": "Compreendemos a sua frustração com a situação relatada e pedimos desculpas pela demora no retorno inicial. Reanalisaremos o seu caso junto à área de segurança para verificar a possibilidade de aplicação do Mecanismo Especial de Devolução (MED), conforme as normas do Banco Central. Retornaremos com uma posição definitiva em até 5 dias úteis."
+  }
+]

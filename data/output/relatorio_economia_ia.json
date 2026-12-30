@@ -1,0 +1,13 @@
+{
+  "data_execucao": "2026-12-30T16:13:39",
+  "modo": "api_real",
+  "total_registros_base": 14897,
+  "total_selecionados_criticos": 745,
+  "amostra_analisada_nesta_execucao": 3,
+  "tokens_estimados_sem_filtro": 5161134,
+  "tokens_estimados_com_filtro": 503535,
+  "reducao_tokens_pct": 90.24,
+  "custo_estimado_sem_filtro_usd": 2.2043,
+  "custo_estimado_com_filtro_usd": 0.1471,
+  "economia_estimada_usd": 2.0572
+}

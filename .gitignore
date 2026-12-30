@@ -1,0 +1,13 @@
+# Segredos e configurações locais
+.env
+.vscode/
+
+# Cache do Python e Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dados pesados e CSV completo dos críticos
+data/raw/
+data/processed/
+data/output/*.csv
